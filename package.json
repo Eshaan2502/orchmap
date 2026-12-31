@@ -1,0 +1,53 @@
+{
+  "name": "orchmap",
+  "version": "0.1.0",
+  "description": "A map of your agent orchestration, drawn from the code, with live runs shown on it.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "orchmap": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/run.d.ts",
+      "default": "./dist/run.js"
+    },
+    "./schema.json": "./schema.json"
+  },
+  "files": [
+    "dist",
+    "viewer",
+    "schema.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "agents",
+    "orchestration",
+    "visualizer",
+    "llm",
+    "opentelemetry"
+  ],
+  "dependencies": {
+    "elkjs": "^0.12.2",
+    "typescript": "~5.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eshaan2502/orchmap.git"
+  },
+  "homepage": "https://github.com/Eshaan2502/orchmap#readme",
+  "bugs": {
+    "url": "https://github.com/Eshaan2502/orchmap/issues"
+  }
+}

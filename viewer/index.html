@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orchmap</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1 id="name">orchmap</h1>
+  <label class="field" id="run-field" hidden>Run <select id="run"></select></label>
+  <span id="totals"></span>
+  <span class="gap"></span>
+  <button id="fold">Collapse all</button>
+  <button id="fit">Fit</button>
+</header>
+<main>
+  <section id="canvas" aria-label="Orchestration map">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div id="boxes"></div>
+    <div id="legend"></div>
+    <div id="unmapped" hidden></div>
+  </section>
+  <aside id="side" aria-label="Details"></aside>
+</main>
+<footer id="player" hidden>
+  <button id="play">Play</button>
+  <input id="scrub" type="range" min="0" value="0" aria-label="Position in the run">
+  <span id="clock"></span>
+  <button id="follow" aria-pressed="false" title="Keep the part that is running in view">Follow</button>
+  <button id="live" aria-pressed="true">Latest</button>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

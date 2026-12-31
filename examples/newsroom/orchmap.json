@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/orchmap/schema.json",
+  "version": 1,
+  "name": "Newsroom",
+  "parts": [
+    {"id":"reader_questions","kind":"tool","label":"reader_questions","parent":"run-editor","source":{"file":"editor.ts","line":9,"text":"name: \"reader_questions\","},"origin":"detected"},
+    {"id":"search_archive","kind":"tool","label":"search_archive","parent":"run-editor","source":{"file":"editor.ts","line":15,"text":"name: \"search_archive\","},"origin":"detected"},
+    {"id":"assign_story","kind":"tool","label":"assign_story","parent":"run-editor","source":{"file":"editor.ts","line":21,"text":"name: \"assign_story\","},"origin":"detected"},
+    {"id":"plan-day","kind":"job","label":"Plan day","source":{"file":"main.ts","line":7,"text":"\"plan-day\": () => step(\"plan-day\", () => runEditor()),"},"origin":"detected"},
+    {"id":"write-story","kind":"job","label":"Write story","source":{"file":"main.ts","line":8,"text":"\"write-story\": runWriter,"},"origin":"detected"},
+    {"id":"outline","kind":"stage","label":"Outline","parent":"write-story","source":{"file":"writer.ts","line":42,"text":"if (stage === \"outline\") await outlineStory(title);"},"origin":"detected"},
+    {"id":"write","kind":"stage","label":"Write","parent":"write-story","source":{"file":"writer.ts","line":43,"text":"else if (stage === \"write\") await writeStory(title);"},"origin":"detected"},
+    {"id":"review","kind":"stage","label":"Review","parent":"write-story","source":{"file":"writer.ts","line":44,"text":"else if (stage === \"review\") await reviewStory(title);"},"origin":"detected"},
+    {"id":"run-editor","kind":"agent","label":"Editor","parent":"plan-day","source":{"file":"editor.ts","line":42,"text":"const reply = await client.messages.create({ system: EDITOR_SYSTEM, turn, script });"},"names":["runEditor"],"origin":"detected"},
+    {"id":"awaiting-approval","kind":"human","label":"Awaiting approval","source":{"file":"writer.ts","line":34,"text":"save(title, { stage: \"done\", status: \"awaiting-approval\" });"},"origin":"detected"}
+  ],
+  "links": [
+    {"from":"assign_story","to":"write-story","kind":"hands-off","source":{"file":"editor.ts","line":25,"text":"enqueueJob(\"write-story\", { title: input.title, stage: \"outline\" });"},"origin":"detected"},
+    {"from":"assign_story","to":"outline","kind":"hands-off","source":{"file":"editor.ts","line":25,"text":"enqueueJob(\"write-story\", { title: input.title, stage: \"outline\" });"},"origin":"detected"},
+    {"from":"outline","to":"write","kind":"hands-off","source":{"file":"writer.ts","line":21,"text":"save(title, { stage: \"write\" });"},"origin":"detected"},
+    {"from":"write","to":"review","kind":"hands-off","source":{"file":"writer.ts","line":29,"text":"save(title, { stage: \"review\" });"},"origin":"detected"},
+    {"from":"review","to":"awaiting-approval","kind":"hands-off","source":{"file":"writer.ts","line":34,"text":"save(title, { stage: \"done\", status: \"awaiting-approval\" });"},"origin":"detected"}
+  ]
+}
