@@ -10,7 +10,8 @@ import type { Sources } from "./mapfile.ts";
 import { uniqueId } from "./merge.ts";
 import { type Anchor, LINK_KINDS, type Link, linkKey, mapProblems, type OrchMap, PART_KINDS, type Part } from "./types.ts";
 
-export const DEFAULT_COMMAND = ["claude", "-p", "--output-format", "text", "--allowedTools", "Read,Grep,Glob", "--disallowedTools", "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch"];
+// Read-only, and deaf to the repository's own settings, hooks and MCP servers: the code may be a stranger's.
+export const DEFAULT_COMMAND = ["claude", "-p", "--output-format", "text", "--setting-sources", "user", "--strict-mcp-config", "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob", "--disallowedTools", "Bash,Edit,Write,NotebookEdit,WebFetch,WebSearch"];
 
 export function agentPrompt(map: OrchMap, hints: Hint[]): string {
   const slim = {
