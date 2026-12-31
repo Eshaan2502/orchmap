@@ -34,6 +34,8 @@ export interface Layout {
   height: number;
   boxes: Box[];
   wires: Wire[];
+  /** Where the block of parts that nothing connects to starts. */
+  loose: { x: number; y: number; count: number } | null;
 }
 
 const HEAD = 52;
@@ -92,9 +94,14 @@ export async function layoutMap(whole: OrchMap, closed: Set<string> = new Set(),
     wires.set(k, w);
   });
   const list = [...wires.values()];
+  const tied = new Set(list.flatMap((w) => [w.from, w.to]));
+  const alone = (n: ElkNode) => !n.children && !tied.has(n.id);
+  const loose = children.filter(alone);
+  // A handful on their own read fine beside the rest; the block is for when they would take over.
+  const block = loose.length > 3 && loose.length < children.length ? loose : [];
   const root = await new Elk().layout({
     id: "\0root",
-    children,
+    children: children.filter((c) => !block.includes(c)),
     edges: list.map((w, i): ElkExtendedEdge => ({ id: `w${i}`, sources: [w.from], targets: [w.to] })),
     layoutOptions: {
       "elk.algorithm": "layered",
@@ -121,5 +128,20 @@ export async function layoutMap(whole: OrchMap, closed: Set<string> = new Set(),
     const s = e.sections?.[0];
     if (s) list[Number(e.id.slice(1))].points = [s.startPoint, ...(s.bendPoints ?? []), s.endPoint].map((p) => [p.x, p.y]);
   }
-  return { width: root.width ?? 0, height: root.height ?? 0, boxes: [...shown.values()], wires: list };
+  let [width, height] = [root.width ?? 0, root.height ?? 0];
+  let at: Layout["loose"] = null;
+  if (block.length) {
+    const cell = Math.max(...block.map((b) => b.width!)) + 22;
+    const across = Math.max(1, Math.min(block.length, Math.floor(Math.max(width, 900) / cell)));
+    at = { x: 12, y: height + 40, count: block.length };
+    let y = at.y + 34;
+    for (let i = 0; i < block.length; i += across) {
+      const row = block.slice(i, i + across);
+      row.forEach((b, j) => Object.assign(shown.get(b.id)!, { x: 12 + j * cell, y }));
+      y += Math.max(...row.map((b) => b.height!)) + 18;
+    }
+    width = Math.max(width, across * cell);
+    height = y;
+  }
+  return { width, height, boxes: [...shown.values()], wires: list, loose: at };
 }

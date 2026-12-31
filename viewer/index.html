@@ -12,25 +12,31 @@
   <label class="field" id="run-field" hidden>Run <select id="run"></select></label>
   <span id="totals"></span>
   <span class="gap"></span>
+  <div id="finder">
+    <input id="find" type="search" placeholder="Find a part  /" aria-label="Find a part" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <ul id="found" role="listbox" aria-label="Matching parts" hidden></ul>
+  </div>
   <button id="fold">Collapse all</button>
-  <button id="fit">Fit</button>
 </header>
 <main>
   <section id="canvas" aria-label="Orchestration map">
     <svg id="wires" aria-hidden="true"></svg>
     <div id="boxes"></div>
-    <div id="legend"></div>
+    <div id="blank" hidden></div>
+    <div id="legend" role="group" aria-label="Kinds shown"></div>
+    <div id="zoom"><button id="out" aria-label="Zoom out">–</button><button id="in" aria-label="Zoom in">+</button><button id="fit" title="Show the whole map (F)">Fit</button></div>
     <div id="unmapped" hidden></div>
   </section>
   <aside id="side" aria-label="Details"></aside>
 </main>
 <footer id="player" hidden>
   <button id="play">Play</button>
-  <input id="scrub" type="range" min="0" value="0" aria-label="Position in the run">
+  <div id="track"><div id="marks" aria-hidden="true"></div><input id="scrub" type="range" min="0" value="0" aria-label="Position in the run"></div>
   <span id="clock"></span>
   <button id="follow" aria-pressed="false" title="Keep the part that is running in view">Follow</button>
   <button id="live" aria-pressed="true">Latest</button>
 </footer>
+<div id="say" class="unseen" role="status"></div>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
